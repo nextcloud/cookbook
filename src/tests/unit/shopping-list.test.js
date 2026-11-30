@@ -3,7 +3,10 @@ const capabilitiesMock = vi.hoisted(() => ({ getCapabilities: vi.fn() }));
 
 vi.mock('@nextcloud/axios', () => ({ default: axiosMock }));
 vi.mock('@nextcloud/capabilities', () => capabilitiesMock);
-vi.mock('@nextcloud/router', () => ({ getRootUrl: () => '/nc' }));
+vi.mock('@nextcloud/router', () => ({
+    getRootUrl: () => '/nc',
+    generateUrl: (url) => `/nc/index.php${url}`,
+}));
 
 const {
     addItems,
@@ -161,7 +164,7 @@ describe('items', () => {
                     app: 'cookbook',
                     id: '42',
                     label: 'Crêpes',
-                    url: '/apps/cookbook/#/recipe/42',
+                    url: '/nc/index.php/apps/cookbook/#/recipe/42',
                 },
             },
         ]);
