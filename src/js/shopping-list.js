@@ -4,7 +4,7 @@
  * Any installed app can act as a shopping-list provider by advertising itself
  * under `capabilities.shoppinglist.providers.<appId>`; Cookbook only talks to
  * the endpoints the capability names, so it never depends on a given provider.
- * See CONTRACT.md in the Pantry repository for the specification.
+ * Specification: https://github.com/JbIPS/nextcloud-shoppinglist-contract
  */
 
 import axios from '@nextcloud/axios';
@@ -87,6 +87,8 @@ function endpointUrl(path) {
  * The lists of a provider the current user can add items to.
  *
  * @param {ShoppingListProvider} provider
+ * `household` is optional in the contract; a missing or null one becomes ''.
+ *
  * @returns {Promise<{ id: string, name: string, household: string }[]>}
  */
 export async function getLists(provider) {
@@ -110,7 +112,9 @@ export async function getLists(provider) {
  * @param {ShoppingListProvider} provider
  * @param {string} listId Id from {@link getLists}
  * @param {object[]} items Contract items, see {@link buildItems}
- * @returns {Promise<{ created: { id: string }[], count: number }>}
+ * @returns {Promise<{ items: { id: string, merged: boolean }[], count: number }>}
+ *   One entry per sent item, in order; `merged` when the provider merged it
+ *   into an item already on the list.
  */
 export async function addItems(provider, listId, items) {
     const url = endpointUrl(
@@ -120,7 +124,7 @@ export async function addItems(provider, listId, items) {
         ),
     );
     const response = await axios.post(url, { items }, ocsConfig);
-    return response.data?.ocs?.data ?? { created: [], count: 0 };
+    return response.data?.ocs?.data ?? { items: [], count: 0 };
 }
 
 /**

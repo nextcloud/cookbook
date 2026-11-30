@@ -121,11 +121,15 @@ describe('requests', () => {
 
     test('addItems substitutes the list id and posts the items', async () => {
         axiosMock.post.mockResolvedValue({
-            data: { ocs: { data: { created: [{ id: '987' }], count: 1 } } },
+            data: {
+                ocs: {
+                    data: { items: [{ id: '987', merged: true }], count: 1 },
+                },
+            },
         });
         const items = [{ raw: '200 g de farine' }];
         await expect(addItems(provider, '12', items)).resolves.toEqual({
-            created: [{ id: '987' }],
+            items: [{ id: '987', merged: true }],
             count: 1,
         });
         expect(axiosMock.post).toHaveBeenCalledWith(
