@@ -10,6 +10,7 @@
 import axios from '@nextcloud/axios';
 import { getCapabilities } from '@nextcloud/capabilities';
 import { getRootUrl } from '@nextcloud/router';
+import { generateUrl } from '@nextcloud/router';
 
 export const SUPPORTED_VERSION = 1;
 
@@ -146,7 +147,7 @@ export function buildItems(ingredients, recipe) {
         app: 'cookbook',
         id: String(recipe.id),
         label: recipe.name,
-        url: `/apps/cookbook/#/recipe/${recipe.id}`,
+        url: generateUrl(`/apps/cookbook/#/recipe/${recipe.id}`),
     };
     // TODO parse quantity/unit: ingredient parsing is out of scope for the
     // PoC, so only `raw` is sent and the provider uses it as the item name.
