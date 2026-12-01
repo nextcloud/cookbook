@@ -158,6 +158,12 @@ describe('items', () => {
         ).toEqual(['200 g de farine', '3 œufs']);
     });
 
+    test('sendableIngredients drops whitespace-only subgroup headers', () => {
+        expect(sendableIngredients(['##  ', '200 g de farine'])).toEqual([
+            '200 g de farine',
+        ]);
+    });
+
     test('buildItems sends raw lines with their recipe as source', () => {
         expect(
             buildItems(['200 g de farine'], { id: 42, name: 'Crêpes' }),

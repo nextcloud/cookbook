@@ -9,8 +9,7 @@
 
 import axios from '@nextcloud/axios';
 import { getCapabilities } from '@nextcloud/capabilities';
-import { getRootUrl } from '@nextcloud/router';
-import { generateUrl } from '@nextcloud/router';
+import { generateUrl, getRootUrl } from '@nextcloud/router';
 
 export const SUPPORTED_VERSION = 1;
 
@@ -135,8 +134,10 @@ export async function addItems(provider, listId, items) {
  */
 export function sendableIngredients(ingredients) {
     return (ingredients ?? [])
-        .map((i) => String(i).trim())
-        .filter((i) => i !== '' && !i.startsWith(headerPrefix));
+        .map(String)
+        .filter((i) => !i.startsWith(headerPrefix))
+        .map((i) => i.trim())
+        .filter((i) => i !== '');
 }
 
 /**
