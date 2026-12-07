@@ -991,16 +991,16 @@
         },
         {
             "name": "psalm/phar",
-            "version": "7.3.0",
+            "version": "7.24.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/phar.git",
-                "reference": "db70a5db1f257ac0e9589d61c5a3d2f9ad593408"
+                "reference": "f831982630853c95d8ff2adb67941675a680cc55"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/phar/zipball/db70a5db1f257ac0e9589d61c5a3d2f9ad593408",
-                "reference": "db70a5db1f257ac0e9589d61c5a3d2f9ad593408",
+                "url": "https://api.github.com/repos/psalm/phar/zipball/f831982630853c95d8ff2adb67941675a680cc55",
+                "reference": "f831982630853c95d8ff2adb67941675a680cc55",
                 "shasum": ""
             },
             "require": {
@@ -1020,9 +1020,9 @@
             "description": "Composer-based Psalm Phar",
             "support": {
                 "issues": "https://github.com/psalm/phar/issues",
-                "source": "https://github.com/psalm/phar/tree/7.3.0"
+                "source": "https://github.com/psalm/phar/tree/7.24.1"
             },
-            "time": "2026-11-11T00:47:10+00:00"
+            "time": "2026-11-30T00:52:12+00:00"
         },
         {
             "name": "psr/clock",
