@@ -78,7 +78,7 @@ OC.L10N.register(
     "Tags" : "Schlagworte",
     "Search for recipes" : "Nach Rezepten suchen",
     "Delete confirmation" : "Bestätigung löschen",
-    "Are you sure you want to delete this recipe?" : "Möchten Sie wirklich dieses Rezept löschen?",
+    "Are you sure you want to delete this recipe?" : "Soll dieses Rezept gelöscht werden?",
     "Error" : "Fehler",
     "Delete failed" : "Löschen fehlgeschlagen",
     "Editing recipe" : "Rezept bearbeiten",
