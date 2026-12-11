@@ -3,5 +3,5 @@
 9dad14cb3593202357410f219a1e1e1d dependabot-approve-merge.yml
 b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
 ea52a16c71081514a41df3e15364ef82 ai-policy.yml
-e8a4c36c0ff7e841e42446755de030c6 npm-audit-fix.yml
+0441cd166b1c20603bf5d305583d01fb npm-audit-fix.yml
 221cebeb13a95c8091aa717a63990be8 reuse.yml
