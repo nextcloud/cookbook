@@ -281,7 +281,7 @@ class BringItemParser {
 	}
 
 	private function quantityPattern(): string {
-		return '~^(?P<amount>' . self::NUMBER . '(?:\s*[-–]\s*' . self::NUMBER . ')?)(?![.,]?\d)'
+		return '~^(?P<amount>' . self::NUMBER . '(?:\s*[-–]\s*' . self::NUMBER . ')?)(?![.,]?\d|\s*%)'
 			. '(?:\s*(?P<unit>' . $this->unitAlternation() . ')\.?(?=$|[\s,;:()/]))?'
 			. '(?P<rest>.*)$~iu';
 	}

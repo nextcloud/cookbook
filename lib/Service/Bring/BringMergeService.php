@@ -72,6 +72,7 @@ class BringMergeService {
 	public function plan(array $lines, array $list, string $recipeName, string $mode): array {
 		$purchase = $this->index($list['purchase']);
 		$recently = $this->index($list['recently']);
+		$plannedKeys = [];
 		$label = trim($recipeName) !== '' ? trim($recipeName) : self::FALLBACK_LABEL;
 		$rows = [];
 
@@ -105,12 +106,13 @@ class BringMergeService {
 
 			if ($enabled) {
 				$decision = $mode === self::MODE_SEPARATE
-					? $this->placeSeparate($name, $parsed, $label, $purchase, $recently)
-					: $this->placeMerged($name, $parsed, $label, $purchase, $recently);
+					? $this->placeSeparate($name, $parsed, $label, $purchase, $recently, $plannedKeys)
+					: $this->placeMerged($name, $parsed, $label, $purchase, $recently, $plannedKeys);
 				$row = array_merge($row, $decision);
 
 				if ($this->isWrite($row['action'])) {
 					$key = $this->key($row['itemId']);
+					$plannedKeys[$key] = true;
 					$purchase[$key] = [
 						'uuid' => $row['uuid'],
 						'itemId' => $row['itemId'],
@@ -137,9 +139,10 @@ class BringMergeService {
 	 * @param array<string, mixed> $parsed result of BringItemParser::parse()
 	 * @param array<string, array{uuid: string, itemId: string, spec: string}> $purchase
 	 * @param array<string, array{uuid: string, itemId: string, spec: string}> $recently
+	 * @param array<string, true> $plannedKeys
 	 * @return array{action: string, itemId: string, uuid: string, existingSpec: string|null, resultSpec: string}
 	 */
-	private function placeMerged(string $name, array $parsed, string $label, array $purchase, array $recently): array {
+	private function placeMerged(string $name, array $parsed, string $label, array $purchase, array $recently, array $plannedKeys = []): array {
 		$key = $this->key($name);
 		$existing = $purchase[$key] ?? null;
 
@@ -153,7 +156,7 @@ class BringMergeService {
 				return $this->decision(self::ACTION_SUM, $existing['itemId'], $existing['uuid'], $existing['spec'], $sum);
 			}
 
-			return $this->placeSeparate($name, $parsed, $label, $purchase, $recently);
+			return $this->placeSeparate($name, $parsed, $label, $purchase, $recently, $plannedKeys);
 		}
 
 		$back = $recently[$key] ?? null;
@@ -168,14 +171,30 @@ class BringMergeService {
 	 * @param array<string, mixed> $parsed result of BringItemParser::parse()
 	 * @param array<string, array{uuid: string, itemId: string, spec: string}> $purchase
 	 * @param array<string, array{uuid: string, itemId: string, spec: string}> $recently
+	 * @param array<string, true> $plannedKeys
 	 * @return array{action: string, itemId: string, uuid: string, existingSpec: string|null, resultSpec: string}
 	 */
-	private function placeSeparate(string $name, array $parsed, string $label, array $purchase, array $recently): array {
+	private function placeSeparate(string $name, array $parsed, string $label, array $purchase, array $recently, array $plannedKeys = []): array {
 		$itemId = $name . ' (' . $label . ')';
 		$key = $this->key($itemId);
 
 		$existing = $purchase[$key] ?? null;
 		if ($existing !== null) {
+			if (isset($plannedKeys[$key])) {
+				$sum = $this->trySum($existing['spec'], $parsed);
+				if ($sum !== null) {
+					return $this->decision(self::ACTION_SUM, $existing['itemId'], $existing['uuid'], $existing['spec'], $sum);
+				}
+
+				if ($existing['spec'] === $parsed['spec'] || $parsed['spec'] === '') {
+					return $this->decision(self::ACTION_UNCHANGED, $existing['itemId'], $existing['uuid'], $existing['spec'], $existing['spec']);
+				}
+
+				$combined = $existing['spec'] !== '' ? $existing['spec'] . ', ' . $parsed['spec'] : $parsed['spec'];
+
+				return $this->decision(self::ACTION_UPDATE, $existing['itemId'], $existing['uuid'], $existing['spec'], $combined);
+			}
+
 			$action = $existing['spec'] === $parsed['spec'] ? self::ACTION_UNCHANGED : self::ACTION_UPDATE;
 
 			return $this->decision($action, $existing['itemId'], $existing['uuid'], $existing['spec'], $parsed['spec']);
@@ -224,11 +243,11 @@ class BringMergeService {
 	}
 
 	private function comparableUnit(string $unit): string {
-		return $unit === '' ? self::PIECE_UNIT : $unit;
+		return ($unit === '' || $unit === 'piece') ? self::PIECE_UNIT : $unit;
 	}
 
 	private function formatAmount(float $value): string {
-		$text = rtrim(rtrim(number_format($value, 2, '.', ''), '0'), '.');
+		$text = rtrim(rtrim(number_format($value, 4, '.', ''), '0'), '.');
 
 		return $text === '' ? '0' : $text;
 	}

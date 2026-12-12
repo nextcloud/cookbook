@@ -149,11 +149,13 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
                                 <input
                                     v-model="itemEnabledMap[row.index]"
                                     type="checkbox"
+                                    :disabled="isLoading"
                                     :aria-label="
                                         t('cookbook', 'Include {ingredient}', {
                                             ingredient: row.name,
                                         })
                                     "
+                                    @change="handlePreviewRefresh"
                                 />
                             </td>
                             <td class="col-name">
@@ -161,6 +163,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
                                     v-if="row.alternatives.length > 1"
                                     v-model="itemSelectionMap[row.index]"
                                     class="bring-mapping-dialog__alternative"
+                                    :disabled="isLoading"
                                     :aria-label="
                                         t(
                                             'cookbook',

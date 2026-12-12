@@ -379,7 +379,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
             v-if="showBringDialog"
             :open="showBringDialog"
             :recipe-name="recipe.name"
-            :ingredients="scaledIngredients"
+            :ingredients="rawScaledIngredients"
             @close="showBringDialog = false"
             @update:open="(val) => (showBringDialog = val)"
             @exported="onBringExported"
@@ -644,6 +644,18 @@ const scaledIngredients = computed(() =>
         legacyStore.recipe.recipeYield,
     ),
 );
+
+const rawScaledIngredients = computed(() => {
+    const raw = legacyStore.recipe?.recipeIngredient;
+    if (!raw) {
+        return [];
+    }
+    return yieldCalculator.recalculateIngredients(
+        Object.values(raw).map((i) => String(i)),
+        recipeYield.value,
+        legacyStore.recipe.recipeYield,
+    );
+});
 
 const ingredientsWithValidSyntax = computed<boolean[]>(() =>
     parsedIngredients.value.map(yieldCalculator.isValidIngredientSyntax),

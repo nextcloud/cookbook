@@ -323,7 +323,10 @@ watch(
                 t('cookbook', 'Error'),
                 t('cookbook', 'Could not set Bring! export setting'),
             );
+            writeChanges.value = false;
             bringEnabled.value = oldVal;
+            await nextTick();
+            writeChanges.value = true;
         }
     },
 );

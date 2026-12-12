@@ -40,7 +40,7 @@ class BringClient {
 	 * @throws BringAuthException if Bring! rejects the credentials
 	 * @throws BringApiException on any other failure
 	 */
-	public function login(string $email, string $password): array {
+	public function login(string $email, #[\SensitiveParameter] string $password): array {
 		try {
 			$data = $this->send('POST', 'v2/bringauth', [
 				'form_params' => [
@@ -90,7 +90,7 @@ class BringClient {
 	 * @throws BringAuthException if the refresh token is invalid or expired
 	 * @throws BringApiException on any other failure
 	 */
-	public function refresh(string $refreshToken): array {
+	public function refresh(#[\SensitiveParameter] string $refreshToken): array {
 		try {
 			$data = $this->send('POST', 'v2/bringauth/token', [
 				'form_params' => [
@@ -161,11 +161,17 @@ class BringClient {
 	public function getItems(BringAuth $auth, string $listUuid): array {
 		$data = $this->send('GET', 'v2/bringlists/' . rawurlencode($listUuid), [], $auth);
 
-		$items = isset($data['items']) && is_array($data['items']) ? $data['items'] : [];
+		if (
+			!isset($data['items']) || !is_array($data['items'])
+			|| !isset($data['items']['purchase']) || !is_array($data['items']['purchase'])
+			|| !isset($data['items']['recently']) || !is_array($data['items']['recently'])
+		) {
+			throw new BringApiException('The Bring! list response has an unexpected format.');
+		}
 
 		return [
-			'purchase' => $this->normalizeItems($items['purchase'] ?? []),
-			'recently' => $this->normalizeItems($items['recently'] ?? []),
+			'purchase' => $this->normalizeItems($data['items']['purchase']),
+			'recently' => $this->normalizeItems($data['items']['recently']),
 		];
 	}
 
@@ -213,7 +219,7 @@ class BringClient {
 	private function fetchCountry(BringAuth $auth): string {
 		try {
 			$data = $this->send('GET', 'v2/bringusers/' . rawurlencode($auth->uuid), [], $auth);
-		} catch (BringApiException $e) {
+		} catch (BringApiException|BringAuthException $e) {
 			return self::DEFAULT_COUNTRY;
 		}
 
@@ -223,22 +229,20 @@ class BringClient {
 	}
 
 	/**
-	 * @param mixed $raw
+	 * @param array<mixed> $raw
 	 * @return list<array{uuid: string, itemId: string, spec: string}>
+	 * @throws BringApiException
 	 */
-	private function normalizeItems($raw): array {
+	private function normalizeItems(array $raw): array {
 		$items = [];
-		if (!is_array($raw)) {
-			return $items;
-		}
 
 		foreach ($raw as $entry) {
-			if (!is_array($entry) || !isset($entry['uuid'], $entry['itemId'])) {
-				continue;
+			if (!is_array($entry) || !isset($entry['uuid'], $entry['itemId']) || !is_string($entry['uuid']) || !is_string($entry['itemId'])) {
+				throw new BringApiException('The Bring! list entry has an unexpected format.');
 			}
 			$items[] = [
-				'uuid' => (string)$entry['uuid'],
-				'itemId' => (string)$entry['itemId'],
+				'uuid' => $entry['uuid'],
+				'itemId' => $entry['itemId'],
 				// Bring! calls the field `specification` in responses, but `spec` in requests.
 				'spec' => (string)($entry['specification'] ?? ''),
 			];
@@ -279,7 +283,7 @@ class BringClient {
 	 * @throws BringAuthException
 	 * @throws BringApiException
 	 */
-	private function send(string $method, string $path, array $options = [], ?BringAuth $auth = null): array {
+	private function send(string $method, string $path, #[\SensitiveParameter] array $options = [], ?BringAuth $auth = null): array {
 		$options['headers'] = $this->buildHeaders($auth);
 		$options['timeout'] = self::TIMEOUT_SECONDS;
 		// Evaluate the status code ourselves instead of getting an exception per HTTP error.
