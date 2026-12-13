@@ -377,6 +377,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
         <component
             :is="BringMappingDialog"
             v-if="showBringDialog"
+            :key="routeId"
             :open="showBringDialog"
             :recipe-name="recipe.name"
             :ingredients="rawScaledIngredients"
@@ -878,6 +879,7 @@ watch(
 // ===================
 
 watch(routeId, () => {
+    showBringDialog.value = false;
     setup();
 });
 

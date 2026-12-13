@@ -64,6 +64,9 @@ function sanitizeAxiosLogObject(obj) {
     if (sanitized.config !== undefined) {
         sanitized.config = sanitizeAxiosLogObject(sanitized.config);
     }
+    if (sanitized.response !== undefined) {
+        sanitized.response = sanitizeAxiosLogObject(sanitized.response);
+    }
     if (sanitized.request !== undefined) {
         sanitized.request = '[XMLHttpRequest]';
     }

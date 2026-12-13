@@ -90,6 +90,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
                             v-model="bringEnabled"
                             type="checkbox"
                             class="checkbox"
+                            :disabled="bringSaving"
                         />
                         <label for="recipe-bring-export">
                             {{
@@ -252,6 +253,7 @@ const visibleInfoBlocksDecode = (obj: Record<string, boolean>) =>
  * @type {import('vue').Ref<boolean>}
  */
 const isOpen = ref(false);
+const bringSaving = ref(false);
 /**
  * @type {import('vue').Ref<boolean>}
  */
@@ -315,18 +317,33 @@ watch(
         if (!writeChanges.value) {
             return;
         }
+        bringSaving.value = true;
+        let saved = false;
         try {
             await api.config.bringEnabled.update(newVal);
+            saved = true;
             await legacyStore.refreshConfig();
         } catch {
-            await showSimpleAlertModal(
-                t('cookbook', 'Error'),
-                t('cookbook', 'Could not set Bring! export setting'),
-            );
-            writeChanges.value = false;
-            bringEnabled.value = oldVal;
-            await nextTick();
-            writeChanges.value = true;
+            if (!saved) {
+                await showSimpleAlertModal(
+                    t('cookbook', 'Error'),
+                    t('cookbook', 'Could not set Bring! export setting'),
+                );
+                writeChanges.value = false;
+                bringEnabled.value = oldVal;
+                await nextTick();
+                writeChanges.value = true;
+            } else {
+                await showSimpleAlertModal(
+                    t('cookbook', 'Error'),
+                    t(
+                        'cookbook',
+                        'Saved Bring! export setting, but could not refresh settings',
+                    ),
+                );
+            }
+        } finally {
+            bringSaving.value = false;
         }
     },
 );
