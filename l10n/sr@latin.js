@@ -12,8 +12,12 @@ OC.L10N.register(
     "Rename" : "Preimenuj",
     "Add" : "Dodaj",
     "Name" : "Ime",
+    "Clear" : "Očisti",
     "Apply" : "Primeni",
+    "You have unsaved changes! Do you still want to leave?" : "Imate izmene koje niste sačuvali! Da li još uvek želite da napustite?",
     "Description" : "Opis",
+    "URL" : "URL",
+    "Image" : "Slika",
     "Loading…" : "Učitavam…",
     "Dismiss" : "Odbaci",
     "Cancel" : "Poništi"

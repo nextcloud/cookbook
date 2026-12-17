@@ -45,6 +45,7 @@ OC.L10N.register(
     "Cooking time" : "Gatavošanas laiks",
     "Total time" : "Kopējais laiks",
     "Tools" : "Gatavošanas rīki",
+    "You have unsaved changes! Do you still want to leave?" : "Ir nesaglabātas izmaiņas! Vai tiešām pamest?",
     "Description" : "Apraksts",
     "URL" : "URL",
     "Image" : "Attēli",
