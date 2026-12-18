@@ -75,6 +75,10 @@ vi.mock('cookbook/components/RecipeView/RecipeTimer.vue', () => ({
 vi.mock('cookbook/components/RecipeView/RecipeTool.vue', () => ({
     default: stub,
 }));
+vi.mock('icons/CartArrowDown.vue', () => ({ default: stub }));
+vi.mock('cookbook/components/Modals/ShoppingListDialog.vue', () => ({
+    default: stub,
+}));
 
 vi.mock('cookbook/components/FormComponents/EditImageField.vue', () => ({
     default: stub,
