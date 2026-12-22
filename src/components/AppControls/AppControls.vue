@@ -25,7 +25,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
             <LocationIndicator
                 v-else-if="isSearch && route.params.value"
                 :title="
-                    route.params.value === '_' // TRANSLATORS Shown, e.g., as the recipe category in the navigation/title bar for uncategorized recipes.
+                    route.params.value === '_' // TRANSLATORS Shown in the page header implying uncategorized recipes
                         ? t('cookbook', 'Uncategorized')
                         : decodeURIComponent(String(route.params.value))
                 "

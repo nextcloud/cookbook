@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
         <router-link :to="'/recipe/create'">
             <NcAppNavigationNew
                 class="create"
-                :text="t('cookbook', 'Create recipe')"
+                :text="t('cookbook', 'Create new recipe')"
             >
                 <template #icon><plus-icon :size="20" /> </template>
             </NcAppNavigationNew>
@@ -38,7 +38,10 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
             </NcAppNavigationItem>
 
             <NcAppNavigationItem
-                :name="t('cookbook', 'Uncategorized recipes')"
+                :name="
+                    // TRANSLATORS Implying 'uncategorized recipes' on the left navigation and page heading in contrast to e.g. 'all recipes'.
+                    t('cookbook', 'Uncategorized')
+                "
                 icon="icon-category-organization"
                 :to="'/category/_/'"
             >
