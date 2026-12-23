@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
 # SPDX-License-Identifier: MIT
 9dad14cb3593202357410f219a1e1e1d dependabot-approve-merge.yml
-b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
+b98678f4eb572e57fe3e06eee6196b0c sync-workflow-templates.yml
 ea52a16c71081514a41df3e15364ef82 ai-policy.yml
-f94c5292616cf9a0ae7d8224f81cd8f0 npm-audit-fix.yml
+de2fc85a56fcd839e4889132014516ad npm-audit-fix.yml
 5e9f2d17ce026870ff3644530d2405f6 reuse.yml
