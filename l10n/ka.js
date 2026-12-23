@@ -6,7 +6,7 @@ OC.L10N.register(
     "Category" : "Category",
     "Tags" : "Tags",
     "Error" : "შეცდომა",
-    "None" : "None",
+    "Uncategorized" : "Uncategorized",
     "Page not found" : "Page not found",
     "Edit" : "Edit",
     "Save" : "Save",

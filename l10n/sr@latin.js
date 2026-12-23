@@ -5,7 +5,6 @@ OC.L10N.register(
     "Category" : "Kategorija",
     "Tags" : "Oznake",
     "Error" : "Greška",
-    "None" : "Ništa",
     "Edit" : "Izmeni",
     "Save" : "Sačuvaj",
     "Search" : "Traži",

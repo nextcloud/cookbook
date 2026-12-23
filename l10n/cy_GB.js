@@ -4,7 +4,7 @@ OC.L10N.register(
     "Category" : "Categori",
     "Tags" : "Tagiau",
     "Error" : "Gwall",
-    "None" : "Dim",
+    "Uncategorized" : "Dim categori",
     "Page not found" : "Heb ganfod y dudalen",
     "Edit" : "Golygu",
     "Save" : "Cadw",

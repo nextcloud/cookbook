@@ -5,7 +5,7 @@ OC.L10N.register(
     "Category" : "Ангилал",
     "Tags" : "Tag-үүд",
     "Error" : "–ê–ª–¥–∞–∞",
-    "None" : "юу ч үгүй",
+    "Uncategorized" : "Ангилалгүй",
     "Page not found" : "Хуудас олдсонгүй",
     "Edit" : "засварлах",
     "Save" : "Хадгалах",

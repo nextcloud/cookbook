@@ -4,7 +4,7 @@ OC.L10N.register(
     "in %s" : "en %s",
     "Category" : "Categoría",
     "Tags" : "Etiquetas",
-    "None" : "Ninguno",
+    "Uncategorized" : "Sin categoría",
     "Page not found" : "Página no encontrada",
     "Edit" : "Editar",
     "Save" : "Guardar",

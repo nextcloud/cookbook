@@ -5,7 +5,6 @@ OC.L10N.register(
     "in %s" : "an %s",
     "Tags" : "Tags",
     "Error" : "Fehler",
-    "None" : "Keng",
     "Edit" : "Änneren",
     "Save" : "Späicheren",
     "Search" : "Search",

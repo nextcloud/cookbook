@@ -3,7 +3,6 @@ OC.L10N.register(
     {
     "Tags" : "சீட்டுகள்",
     "Error" : "வழு",
-    "None" : "ஒன்றுமில்லை",
     "Edit" : "தொகுக்க",
     "Save" : "சேமிக்க ",
     "Search" : "Search",

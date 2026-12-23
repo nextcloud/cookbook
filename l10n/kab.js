@@ -5,7 +5,7 @@ OC.L10N.register(
     "Category" : "Taggayt",
     "Tags" : "Tibzimin",
     "Error" : "Tuccḍa",
-    "None" : "Ula d yiwen",
+    "Uncategorized" : "War-taggayt",
     "Page not found" : "Ulac asebter",
     "Edit" : "Ẓreg",
     "Save" : "Sekles",

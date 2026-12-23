@@ -5,7 +5,7 @@ OC.L10N.register(
     "Category" : "Kategori",
     "Tags" : "Etiketat",
     "Error" : "Gabim",
-    "None" : "Asnjë",
+    "Uncategorized" : "Të pakategorizuara",
     "Page not found" : "Faqja nuk u gjet ",
     "Edit" : "Përpuno",
     "Save" : "Ruaj",

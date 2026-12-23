@@ -5,7 +5,6 @@ OC.L10N.register(
     "Category" : "Categoria",
     "Tags" : "Etiquettas",
     "Error" : "Error",
-    "None" : "Nulle",
     "Edit" : "Modificar",
     "Save" : "Salveguardar",
     "Search" : "Cercar",

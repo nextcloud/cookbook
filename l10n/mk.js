@@ -5,7 +5,6 @@ OC.L10N.register(
     "Category" : "Категорија",
     "Tags" : "Ознаки",
     "Error" : "Грешка",
-    "None" : "Ништо",
     "Page not found" : "Страницата не е пронајдена",
     "Edit" : "Уреди",
     "Save" : "Зачувај",

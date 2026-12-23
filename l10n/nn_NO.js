@@ -5,7 +5,7 @@ OC.L10N.register(
     "Category" : "Kategori",
     "Tags" : "Emneord",
     "Error" : "Feil",
-    "None" : "Ingen",
+    "Uncategorized" : "Ukategorisert",
     "Page not found" : "Fann ikkje sida",
     "Edit" : "Rediger",
     "Save" : "Lagre",

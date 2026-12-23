@@ -3,7 +3,6 @@ OC.L10N.register(
     {
     "in %s" : "u %s",
     "Error" : "Greška",
-    "None" : "Ništa",
     "Edit" : "Izmjeni",
     "Save" : "Spremi",
     "Search" : "Search",
