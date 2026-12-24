@@ -5,7 +5,7 @@ OC.L10N.register(
     "Category" : "კატეგორია",
     "Tags" : "ტეგები",
     "Error" : "შეცდომა",
-    "None" : "არც ერთი",
+    "Uncategorized" : "არაკატეგორიზირებული",
     "Page not found" : "გვერდი არაა ნაპოვნი",
     "Edit" : "შეცვლა",
     "Save" : "შენახვა",

@@ -4,7 +4,7 @@ OC.L10N.register(
     "Category" : "Roinn-seòrsa",
     "Tags" : "Tagaichean",
     "Error" : "Mearachd",
-    "None" : "Chan eil gin",
+    "Uncategorized" : "Gun seòrsachadh",
     "Edit" : "Deasaich",
     "Save" : "Sàbhail",
     "Search" : "Lorg",

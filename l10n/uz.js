@@ -6,7 +6,7 @@ OC.L10N.register(
     "Category" : "Kategoriya",
     "Tags" : "Tags",
     "Error" : "Xatolik",
-    "None" : "Yo'q",
+    "Uncategorized" : "Kategoriyasiz",
     "Page not found" : "Sahifa topilmadi",
     "Edit" : "Tahrirlash",
     "Save" : "Saqlash",

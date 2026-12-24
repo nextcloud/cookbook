@@ -134,6 +134,6 @@ jobs:
       steps:
 
         - name: Clean up GitHub Container Registry
-          uses: dataaxiom/ghcr-cleanup-action@d52806a0dc70b430571a37da1fde39733ffd640f
+          uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b
           with:
             packages: cookbook/testci,cookbook/postgres-test,cookbook/mariadb-test

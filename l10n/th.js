@@ -5,7 +5,7 @@ OC.L10N.register(
     "Category" : "หมวดหมู่",
     "Tags" : "แท็ก",
     "Error" : "ข้อผิดพลาด",
-    "None" : "ไม่มี",
+    "Uncategorized" : "ไม่ได้จัดหมวดหมู่",
     "Page not found" : "ไม่พบหน้า",
     "Edit" : "แก้ไข",
     "Save" : "บันทึก",

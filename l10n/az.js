@@ -5,7 +5,6 @@ OC.L10N.register(
     "Category" : "Kateqoriya",
     "Tags" : "Işarələr",
     "Error" : "Səhv",
-    "None" : "Heç bir",
     "Edit" : "Dəyişiklik et",
     "Save" : "Saxla",
     "Search" : "Axtarış",

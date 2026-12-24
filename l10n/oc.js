@@ -5,7 +5,7 @@ OC.L10N.register(
     "Category" : "Categoria",
     "Tags" : "Etiquetas",
     "Error" : "Error",
-    "None" : "Cap",
+    "Uncategorized" : "Desorganizadas",
     "Page not found" : "Pagina pas trobada",
     "Edit" : "Modificar",
     "Save" : "Enregistrar",

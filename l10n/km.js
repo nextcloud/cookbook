@@ -3,7 +3,6 @@ OC.L10N.register(
     {
     "Tags" : "ស្លាក",
     "Error" : "កំហុស",
-    "None" : "គ្មាន",
     "Edit" : "កែប្រែ",
     "Save" : "រក្សាទុក",
     "Search" : "Search",
