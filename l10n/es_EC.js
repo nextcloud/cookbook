@@ -146,6 +146,7 @@ OC.L10N.register(
     "Could not start request to save recipe." : "No se pudo iniciar la solicitud para guardar la receta.",
     "Loading recipe failed" : "Error al cargar la receta",
     "Description" : "Descripción",
+    "URL" : "URL",
     "Image" : "Imagen",
     "Choose category" : "Seleccionar categoría",
     "Choose keywords" : "Seleccionar palabras clave",

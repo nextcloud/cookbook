@@ -18,6 +18,7 @@ OC.L10N.register(
     "Clear" : "Limpiar",
     "Apply" : "Aplicar",
     "Tools" : "Herramientas",
+    "You have unsaved changes! Do you still want to leave?" : "¡Tiene cambios sin guardar! ¿Aún desea salir?",
     "Description" : "Descripción",
     "URL" : "URL",
     "Image" : "Imagen",

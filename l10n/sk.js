@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "Načítavanie receptov v kategórii …",
     "Failed to fetch categories" : "Nepodarilo sa načítať kategórie",
     "Cookbook main menu" : "Hlavná ponuka Kuchárky",
+    "Create new recipe" : "Vytvoriť nový recept",
     "Download recipe from URL" : "Stiahnuť recept z URL",
     "Categories" : "Kategórie",
     "Rename" : "Premenovať",

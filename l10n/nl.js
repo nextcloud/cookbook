@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "Recepten in categorie laden …",
     "Failed to fetch categories" : "Categorieën ophalen niet gelukt",
     "Cookbook main menu" : "Hoofdmenu Kookboek",
+    "Create new recipe" : "Nieuw recept maken",
     "Download recipe from URL" : "Recept downloaden van URL",
     "Categories" : "Categorieën",
     "Rename" : "Hernoemen",

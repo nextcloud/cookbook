@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "Lade Kategorie-Rezepte …",
     "Failed to fetch categories" : "Kategorien konnten nicht abgerufen werden.",
     "Cookbook main menu" : "Kochbuch-Hauptmenü",
+    "Create new recipe" : "Neues Rezept erstellen",
     "Download recipe from URL" : "Rezept von URL herunterladen",
     "Categories" : "Kategorien",
     "Rename" : "Umbenennen",

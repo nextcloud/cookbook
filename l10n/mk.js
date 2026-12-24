@@ -19,6 +19,7 @@ OC.L10N.register(
     "Apply" : "Примени",
     "Creation date" : "Датум на креирање",
     "Tools" : "Алатки",
+    "You have unsaved changes! Do you still want to leave?" : "Имате незачувани промени! Дали сепак сакате да заминете?",
     "Discard changes?" : "Да се отфрлат промените?",
     "Description" : "Опис",
     "URL" : "Адреса",

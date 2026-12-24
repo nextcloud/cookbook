@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "Laadin kategooria retsepte…",
     "Failed to fetch categories" : "Ei õnnestunud laadida kategooriaid",
     "Cookbook main menu" : "Kokaraamatu põhimenüü",
+    "Create new recipe" : "Koosta uus retsept",
     "Download recipe from URL" : "Laadi retsept alla võrguaadressilt",
     "Categories" : "Kategooriad",
     "Rename" : "Muuda nime",

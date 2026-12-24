@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "Indlæser opskrifter fra kategori …",
     "Failed to fetch categories" : "Kategorierne kunne ikke hentes",
     "Cookbook main menu" : "Kogebogens hovedmenu",
+    "Create new recipe" : "Opret ny opskrift",
     "Download recipe from URL" : "Hent opskrift fra URL",
     "Categories" : "Kategorier",
     "Rename" : "Omdøb",

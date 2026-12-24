@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "S'estan carregant les receptes de categoria …",
     "Failed to fetch categories" : "No s'han pogut recuperar les categories",
     "Cookbook main menu" : "Menú principal del Llibre de receptes",
+    "Create new recipe" : "Crea una recepta nova",
     "Download recipe from URL" : "Descarregar recepta des d'URL",
     "Categories" : "Categories",
     "Rename" : "Canviar el nom",

@@ -43,6 +43,7 @@ OC.L10N.register(
     "Cooking time" : "Eldunartími",
     "Total time" : "Heildartími",
     "Tools" : "Áhöld",
+    "You have unsaved changes! Do you still want to leave?" : "Þú ert með óvistaðar breytingar! Viltu samt fara?",
     "Serving size" : "Serving size",
     "Trans-fat content" : "Trans-fat content",
     "Unsaturated-fat content" : "Unsaturated-fat content",
