@@ -105,6 +105,36 @@ describe('recalculateIngredients', () => {
     );
 });
 
+describe('recalculateIngredients in kitchen mode', () => {
+    test.each([
+        ['1/3 cup oil', 1, 1, '1/3 cup oil'],
+        ['3/5 cup milk', 1, 1, '3/5 cup milk'],
+        ['1/3 cup oil', 1, 2, '2/3 cup oil'],
+        ['2 tsp salt', 10, 16, '3 1/4 tsp salt'],
+        ['1 1/2 tsp pepper', 10, 16, '2 3/8 tsp pepper'],
+        ['3/5 cup milk', 1, 2, '1 1/4 cup milk'],
+        ['1/4 tsp cayenne', 2, 1, '1/8 tsp cayenne'],
+        ['1/8 tsp salt', 2, 1, '1/16 tsp salt'],
+        ['1/16 tsp salt', 2, 1, '0.03 tsp salt'],
+        ['3 eggs', 2, 3, '4 1/2 eggs'],
+        ['125 g butter', 2, 3, '187.5 g butter'],
+        ['0.5 kg potatoes', 1, 3, '1.5 kg potatoes'],
+        ['1.5 cups flour', 3, 2, '1 cups flour'],
+    ])(
+        'scales "%s" from %i to %i servings',
+        (ingredient, originalYield, currentYield, expected) => {
+            expect(
+                recalculateIngredients(
+                    [ingredient],
+                    currentYield,
+                    originalYield,
+                    'kitchen',
+                ),
+            ).toEqual([expected]);
+        },
+    );
+});
+
 describe('unicode fractions', () => {
     test.each([
         ['¼', '1/4'],
