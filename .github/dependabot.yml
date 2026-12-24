@@ -26,6 +26,9 @@ updates:
     - dependency-name: "stylelint"
       versions:
       - "18.x"
+    - dependency-name: "sass"
+      versions:
+      - "2.x"
 - package-ecosystem: composer
   directory: "/"
   schedule:
