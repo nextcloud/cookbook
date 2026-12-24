@@ -85,10 +85,18 @@ class FixInstructionsFilterTest extends TestCase {
 
 	public static function dpParseInstructions() {
 		yield 'plain strings' => [['a', 'b', 'c'], ['a','b','c'], false];
+		yield 'instructions with string keys' => [[
+			'second' => ['@type' => 'HowToStep', 'text' => 'b'],
+			'first' => ['@type' => 'HowToStep', 'text' => 'a'],
+		], ['a', 'b'], true];
 		yield 'Single ItemList with strings' => [[
 			'@type' => 'ItemList',
 			'itemListElement' => ['a', 'b', 'c'],
 		], ['a', 'b', 'c'], true];
+		yield 'Single ItemList with string keys' => [[
+			'@type' => 'ItemList',
+			'itemListElement' => ['second' => 'b', 'first' => 'a'],
+		], ['a', 'b'], true];
 		yield 'Single ItemList with list items' => [[
 			'@type' => 'ItemList',
 			'itemListElement' => [
