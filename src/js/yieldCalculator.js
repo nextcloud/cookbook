@@ -9,6 +9,61 @@
 const fractionRegExp =
     /^((\d+(?:\s+|(?=[\u00BC-\u00BE\u2150-\u215E])))?(?:([\u00BC-\u00BE\u2150-\u215E])|(\d+)\s*\/\s*(\d+))).*/u;
 
+// Metric amounts are always written with decimals, even in kitchen mode.
+const metricUnitRegExp =
+    /^\s*(?:mg|g|gr|kg|ml|cl|dl|l|grams?|kilograms?|millilit(?:er|re)s?|lit(?:er|re)s?)\b/iu;
+
+const kitchenDenominators = [2, 3, 4, 8];
+
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+
+/*
+    Writes an amount the way it is measured with US cups and spoons: an exact
+    sixteenth is kept, anything else goes to the nearest half, third, quarter
+    or eighth. Returns null when the amount is too small for that.
+*/
+function toKitchenFraction(amount) {
+    let wholeNumberPart = Math.floor(amount);
+    const rest = amount - wholeNumberPart;
+    let numerator = Math.round(rest * 16);
+    let denominator = 16;
+
+    if (Math.abs(rest * 16 - numerator) > 1e-6) {
+        let smallestError = Infinity;
+        kitchenDenominators.forEach((candidate) => {
+            const candidateNumerator = Math.round(rest * candidate);
+            const error = Math.abs(rest - candidateNumerator / candidate);
+            // On a tie the smaller (earlier) denominator wins.
+            if (error < smallestError - 1e-9) {
+                smallestError = error;
+                numerator = candidateNumerator;
+                denominator = candidate;
+            }
+        });
+    }
+
+    if (numerator === denominator) {
+        wholeNumberPart += 1;
+        numerator = 0;
+    }
+    if (numerator === 0) {
+        return wholeNumberPart ? `${wholeNumberPart}` : null;
+    }
+
+    const div = gcd(numerator, denominator);
+    const fraction = `${numerator / div}/${denominator / div}`;
+    return wholeNumberPart ? `${wholeNumberPart} ${fraction}` : fraction;
+}
+
+// Two decimals without trailing zeros. Tiny amounts keep one digit instead of becoming 0.
+function toShortDecimal(amount) {
+    return `${Number(amount.toFixed(2)) || Number(amount.toPrecision(1))}`;
+}
+
+function formatKitchenAmount(amount, isDecimal) {
+    return (!isDecimal && toKitchenFraction(amount)) || toShortDecimal(amount);
+}
+
 function isValidIngredientSyntax(ingredient) {
     /*
         The ingredientSyntaxRegExp checks whether the ingredient string starts with a fraction,
@@ -41,7 +96,23 @@ function isIngredientsArrayValid(ingredients) {
     return ingredients.every(isValidIngredientSyntax);
 }
 
-function recalculateIngredients(ingredients, currentYield, originalYield) {
+/*
+    The mode is either 'metric' (decimals, only exact sixteenths are written as
+    fractions) or 'kitchen' (fractions found on US measuring cups and spoons).
+*/
+function recalculateIngredients(
+    ingredients,
+    currentYield,
+    originalYield,
+    mode = 'metric',
+) {
+    const isKitchenMode = mode === 'kitchen';
+
+    // Nothing to scale, so keep the amounts as the author wrote them.
+    if (isKitchenMode && currentYield === originalYield) {
+        return ingredients;
+    }
+
     return ingredients.map((ingredient) => {
         if (ingredient.startsWith('## ')) {
             return ingredient;
@@ -81,12 +152,22 @@ function recalculateIngredients(ingredients, currentYield, originalYield) {
 
             const decimalAmount = wholeNumberPart + numerator / denominator;
             let newAmount = (decimalAmount / originalYield) * currentYield;
+
+            if (isKitchenMode) {
+                const isMetric = metricUnitRegExp.test(
+                    ingredient.slice(fractionMatch.length),
+                );
+                return ingredient.replace(
+                    fractionMatch,
+                    formatKitchenAmount(newAmount, isMetric),
+                );
+            }
+
             const newWholeNumberPart = parseInt(newAmount, 10);
             let newNumerator = (newAmount - newWholeNumberPart) * 16;
             if (newNumerator === 0) {
                 newAmount = `${newWholeNumberPart}`;
             } else if (Number.isInteger(newNumerator)) {
-                const gcd = (a, b) => (b ? gcd(b, a % b) : a);
                 const div = gcd(newNumerator, 16);
                 newNumerator /= div;
                 const newDenominator = 16 / div;
@@ -113,7 +194,15 @@ function recalculateIngredients(ingredients, currentYield, originalYield) {
             const unitAndIngredient = ingredient.split(' ').slice(1).join(' ');
 
             let newAmount = (amount / originalYield) * currentYield;
-            newAmount = newAmount.toFixed(2).replace(/[.]00$/, '');
+            if (isKitchenMode) {
+                // "1.5 cups" stays decimal because the author chose decimals.
+                const isDecimal =
+                    ingredient.split(' ')[0].includes('.') ||
+                    metricUnitRegExp.test(possibleUnit || unitAndIngredient);
+                newAmount = formatKitchenAmount(newAmount, isDecimal);
+            } else {
+                newAmount = newAmount.toFixed(2).replace(/[.]00$/, '');
+            }
 
             return `${newAmount}${possibleUnit} ${unitAndIngredient}`;
         }

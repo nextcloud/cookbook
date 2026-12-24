@@ -120,6 +120,21 @@ describe('recalculateIngredients in kitchen mode', () => {
         ['125 g butter', 2, 3, '187.5 g butter'],
         ['0.5 kg potatoes', 1, 3, '1.5 kg potatoes'],
         ['1.5 cups flour', 3, 2, '1 cups flour'],
+        // Beyond the table agreed on in #2549
+        ['¾ cup milk', 2, 2, '¾ cup milk'],
+        ['1½ cups flour', 1, 3, '4 1/2 cups flour'],
+        ['⅔ cup oil', 1, 2, '1 1/3 cup oil'],
+        ['1/3 cup oil', 1, 3, '1 cup oil'],
+        ['1 cup rice', 4, 3, '3/4 cup rice'],
+        ['8 tbsp butter', 10, 16, '12 3/4 tbsp butter'],
+        ['2 tsp salt', 41, 20, '1 tsp salt'],
+        ['1/2 kg potatoes', 1, 3, '1.5 kg potatoes'],
+        ['1/2kg potatoes', 1, 3, '1.5kg potatoes'],
+        ['100g flour', 3, 2, '66.67g flour'],
+        ['2 large eggs', 4, 3, '1 1/2 large eggs'],
+        ['1/8 tsp saffron', 100, 1, '0.001 tsp saffron'],
+        ['## Dough', 1, 2, '## Dough'],
+        ['salt to taste', 1, 2, 'salt to taste'],
     ])(
         'scales "%s" from %i to %i servings',
         (ingredient, originalYield, currentYield, expected) => {
