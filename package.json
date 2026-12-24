@@ -49,7 +49,7 @@
     "lozad": "^1.16.0",
     "mitt": "^3.0.1",
     "pinia": "^4.0.2",
-    "sass": "^2.1.0",
+    "sass": "^1.109.0",
     "sass-loader": "^17.0.0",
     "vue": "^3.5.33",
     "vue-material-design-icons": "^5.2.0",
