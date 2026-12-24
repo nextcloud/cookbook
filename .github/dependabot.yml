@@ -23,6 +23,9 @@ updates:
     - dependency-name: "stylelint-config-html"
       versions:
       - "2.x"
+    - dependency-name: "stylelint"
+      versions:
+      - "18.x"
 - package-ecosystem: composer
   directory: "/"
   schedule:
