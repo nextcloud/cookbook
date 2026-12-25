@@ -84,6 +84,23 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
                             }}
                         </label>
                     </li>
+                    <li>
+                        <input
+                            id="recipe-bring-export"
+                            v-model="bringEnabled"
+                            type="checkbox"
+                            class="checkbox"
+                            :disabled="bringSaving"
+                        />
+                        <label for="recipe-bring-export">
+                            {{
+                                t(
+                                    'cookbook',
+                                    'Enable Bring! shopping list export',
+                                )
+                            }}
+                        </label>
+                    </li>
                 </ul>
             </fieldset>
         </NcAppSettingsSection>
@@ -236,10 +253,15 @@ const visibleInfoBlocksDecode = (obj: Record<string, boolean>) =>
  * @type {import('vue').Ref<boolean>}
  */
 const isOpen = ref(false);
+const bringSaving = ref(false);
 /**
  * @type {import('vue').Ref<boolean>}
  */
 const printImage = ref(false);
+/**
+ * @type {import('vue').Ref<boolean>}
+ */
+const bringEnabled = ref(false);
 /**
  * @type {import('vue').Ref<string>}
  */
@@ -284,6 +306,44 @@ watch(
                 t('cookbook','Could not set preference for image printing'),
             );
             printImage.value = oldVal;
+        }
+    },
+);
+
+watch(
+    () => bringEnabled.value,
+    async (newVal, oldVal) => {
+        // Avoid infinite loop on page load and when resetting value after failed submit
+        if (!writeChanges.value) {
+            return;
+        }
+        bringSaving.value = true;
+        let saved = false;
+        try {
+            await api.config.bringEnabled.update(newVal);
+            saved = true;
+            await legacyStore.refreshConfig();
+        } catch {
+            if (!saved) {
+                await showSimpleAlertModal(
+                    t('cookbook', 'Error'),
+                    t('cookbook', 'Could not set Bring! export setting'),
+                );
+                writeChanges.value = false;
+                bringEnabled.value = oldVal;
+                await nextTick();
+                writeChanges.value = true;
+            } else {
+                await showSimpleAlertModal(
+                    t('cookbook', 'Error'),
+                    t(
+                        'cookbook',
+                        'Saved Bring! export setting, but could not refresh settings',
+                    ),
+                );
+            }
+        } finally {
+            bringSaving.value = false;
         }
     },
 );
@@ -435,6 +495,7 @@ const handleShowSettings = () => {
     if (!config) return;
 
     printImage.value = config.print_image;
+    bringEnabled.value = config.bring_enabled === true;
     visibleInfoBlocks.value = visibleInfoBlocksDecode(config.visibleInfoBlocks);
     showFiltersInRecipeList.value =
         legacyStore.localSettings.showFiltersInRecipeList;
