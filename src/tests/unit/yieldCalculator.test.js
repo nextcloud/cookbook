@@ -121,6 +121,10 @@ describe('recalculateIngredients in kitchen mode', () => {
         ['0.5 kg potatoes', 1, 3, '1.5 kg potatoes'],
         ['1.5 cups flour', 3, 2, '1 cups flour'],
         // Beyond the table agreed on in #2549
+        ['1/3 cup oil', 2, 1, '1/6 cup oil'],
+        ['1 2/3 cups flour', 2, 1, '5/6 cups flour'],
+        ['2 1/3 cups flour', 2, 1, '1 1/6 cups flour'],
+        ['1/6 cup oil', 2, 1, '1/8 cup oil'],
         ['¾ cup milk', 2, 2, '¾ cup milk'],
         ['1½ cups flour', 1, 3, '4 1/2 cups flour'],
         ['⅔ cup oil', 1, 2, '1 1/3 cup oil'],

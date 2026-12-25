@@ -15,20 +15,26 @@ const metricUnitRegExp =
 
 const kitchenDenominators = [2, 3, 4, 8];
 
+// Only used when the amount is exact, never to round to.
+const exactKitchenDenominators = [6, 16];
+
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 
 /*
     Writes an amount the way it is measured with US cups and spoons: an exact
-    sixteenth is kept, anything else goes to the nearest half, third, quarter
-    or eighth. Returns null when the amount is too small for that.
+    sixth or sixteenth is kept, anything else goes to the nearest half, third,
+    quarter or eighth. Returns null when the amount is too small for that.
 */
 function toKitchenFraction(amount) {
     let wholeNumberPart = Math.floor(amount);
     const rest = amount - wholeNumberPart;
-    let numerator = Math.round(rest * 16);
-    let denominator = 16;
+    let denominator = exactKitchenDenominators.find(
+        (candidate) =>
+            Math.abs(rest * candidate - Math.round(rest * candidate)) < 1e-6,
+    );
+    let numerator = Math.round(rest * denominator);
 
-    if (Math.abs(rest * 16 - numerator) > 1e-6) {
+    if (!denominator) {
         let smallestError = Infinity;
         kitchenDenominators.forEach((candidate) => {
             const candidateNumerator = Math.round(rest * candidate);
