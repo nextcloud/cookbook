@@ -991,16 +991,16 @@
         },
         {
             "name": "psalm/phar",
-            "version": "7.43",
+            "version": "7.44.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/phar.git",
-                "reference": "3056bee611ba050b68c397d42c338f1565add8bc"
+                "reference": "b5a203e19aeed2f6c933b903e479645ef44204cd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/phar/zipball/3056bee611ba050b68c397d42c338f1565add8bc",
-                "reference": "3056bee611ba050b68c397d42c338f1565add8bc",
+                "url": "https://api.github.com/repos/psalm/phar/zipball/b5a203e19aeed2f6c933b903e479645ef44204cd",
+                "reference": "b5a203e19aeed2f6c933b903e479645ef44204cd",
                 "shasum": ""
             },
             "require": {
@@ -1021,9 +1021,9 @@
             "description": "Composer-based Psalm Phar",
             "support": {
                 "issues": "https://github.com/psalm/phar/issues",
-                "source": "https://github.com/psalm/phar/tree/7.43"
+                "source": "https://github.com/psalm/phar/tree/7.44.0"
             },
-            "time": "2026-12-17T01:18:09+00:00"
+            "time": "2026-12-17T21:25:21+00:00"
         },
         {
             "name": "psalm/psalm-plugin-api",
