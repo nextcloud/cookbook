@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "Kategoria errezetak kargatzen...",
     "Failed to fetch categories" : "Huts egin du kategoriak eskuratzen",
     "Cookbook main menu" : "Errezeta-liburuaren menu nagusia",
+    "Create new recipe" : "Sortu errezeta berria",
     "Download recipe from URL" : "Deskargatu errezeta URL bidez",
     "Categories" : "Kategoriak",
     "Rename" : "Berrizendatu",

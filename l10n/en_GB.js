@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "Loading category recipes …",
     "Failed to fetch categories" : "Failed to fetch categories",
     "Cookbook main menu" : "Cookbook main menu",
+    "Create new recipe" : "Create new recipe",
     "Download recipe from URL" : "Download recipe from URL",
     "Categories" : "Categories",
     "Rename" : "Rename",
