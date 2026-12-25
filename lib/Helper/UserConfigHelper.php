@@ -45,6 +45,9 @@ class UserConfigHelper {
 	protected const KEY_PRINT_IMAGE = 'print_image';
 	protected const KEY_VISIBLE_INFO_BLOCKS = 'visible_info_blocks';
 	protected const KEY_FOLDER = 'folder';
+	protected const KEY_MEASUREMENT_MODE = 'measurement_mode';
+
+	public const MEASUREMENT_MODES = ['metric', 'kitchen'];
 
 	/**
 	 * Checks if the user is logged in and the configuration can be obtained at all
@@ -190,6 +193,33 @@ class UserConfigHelper {
 	 */
 	public function setVisibleInfoBlocks(array $visibleInfoBlocks): void {
 		$this->setRawValue(self::KEY_VISIBLE_INFO_BLOCKS, json_encode($visibleInfoBlocks));
+	}
+
+	/**
+	 * Get the mode in which scaled ingredient amounts are written
+	 *
+	 * If the user did not choose a mode, it depends on the locale.
+	 *
+	 * @return string One of the MEASUREMENT_MODES
+	 * @throws UserNotLoggedInException if no user is logged in
+	 */
+	public function getMeasurementMode(): string {
+		$rawValue = $this->getRawValue(self::KEY_MEASUREMENT_MODE);
+		if ($rawValue === '') {
+			return $this->l->getLocaleCode() === 'en_US' ? 'kitchen' : 'metric';
+		}
+
+		return $rawValue;
+	}
+
+	/**
+	 * Set the mode in which scaled ingredient amounts are written
+	 *
+	 * @param string $value One of the MEASUREMENT_MODES
+	 * @throws UserNotLoggedInException if no user is logged in
+	 */
+	public function setMeasurementMode(string $value): void {
+		$this->setRawValue(self::KEY_MEASUREMENT_MODE, $value);
 	}
 
 	/**

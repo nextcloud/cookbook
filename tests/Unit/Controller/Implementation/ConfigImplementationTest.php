@@ -93,11 +93,13 @@ class ConfigImplementationTest extends TestCase {
 			'update_interval' => $interval,
 			'print_image' => $printImage,
 			'visibleInfoBlocks' => [],
+			'measurement_mode' => 'kitchen',
 		];
 
 		$this->userFolder->method('getPath')->willReturn($folder);
 		$this->dbCacheService->method('getSearchIndexUpdateInterval')->willReturn($interval);
 		$this->recipeService->method('getPrintImage')->willReturn($printImage);
+		$this->recipeService->method('getMeasurementMode')->willReturn('kitchen');
 
 		/**
 		 * @var DataResponse $response
@@ -153,6 +155,20 @@ class ConfigImplementationTest extends TestCase {
 		$response = $this->sut->config();
 
 		$this->assertEquals(200, $response->getStatus());
+	}
+
+	public function testConfigMeasurementMode(): void {
+		$this->restParser->method('getParameters')->willReturn(['measurement_mode' => 'kitchen']);
+		$this->recipeService->expects($this->once())->method('setMeasurementMode')->with('kitchen');
+
+		$this->assertEquals(200, $this->sut->config()->getStatus());
+	}
+
+	public function testConfigIgnoresUnknownMeasurementMode(): void {
+		$this->restParser->method('getParameters')->willReturn(['measurement_mode' => 'parsecs']);
+		$this->recipeService->expects($this->never())->method('setMeasurementMode');
+
+		$this->assertEquals(200, $this->sut->config()->getStatus());
 	}
 
 	public static function dataProviderConfig() {

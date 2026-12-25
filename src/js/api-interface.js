@@ -122,6 +122,12 @@ function updateVisibleInfoBlocks(visibleInfoBlocks) {
     return instance.post(`${baseUrl}/config`, { visibleInfoBlocks });
 }
 
+function updateMeasurementMode(measurementMode) {
+    return instance.post(`${baseUrl}/config`, {
+        measurement_mode: measurementMode,
+    });
+}
+
 function reindex() {
     return instance.post(`${baseUrl}/reindex`);
 }
@@ -159,6 +165,9 @@ export default {
         },
         visibleInfoBlocks: {
             update: updateVisibleInfoBlocks,
+        },
+        measurementMode: {
+            update: updateMeasurementMode,
         },
     },
 };

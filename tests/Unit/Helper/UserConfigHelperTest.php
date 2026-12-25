@@ -132,6 +132,37 @@ class UserConfigHelperTest extends TestCase {
 		$this->assertTrue($this->dut->getPrintImage());
 	}
 
+	public function testMeasurementMode() {
+		$this->config->expects($this->once())->method('setUserValue')
+			->with($this->userId, 'cookbook', 'measurement_mode', 'metric');
+		$this->config->expects($this->once())->method('getUserValue')
+			->with($this->userId, 'cookbook', 'measurement_mode')
+			->willReturn('metric');
+		$this->l->method('getLocaleCode')->willReturn('en_US');
+
+		$this->dut->setMeasurementMode('metric');
+		$this->assertEquals('metric', $this->dut->getMeasurementMode());
+	}
+
+	/**
+	 * @dataProvider dataProviderMeasurementModeUnset
+	 */
+	public function testMeasurementModeUnset(string $locale, string $expected) {
+		$this->config->method('getUserValue')->willReturn('');
+		$this->l->method('getLocaleCode')->willReturn($locale);
+
+		$this->assertEquals($expected, $this->dut->getMeasurementMode());
+	}
+
+	public static function dataProviderMeasurementModeUnset() {
+		return [
+			['en_US', 'kitchen'],
+			['en', 'metric'],
+			['en_GB', 'metric'],
+			['de_DE', 'metric'],
+		];
+	}
+
 	public function testFolderName() {
 		$originalValue = '/Recipes';
 		$saveValue = '/My Recipes';

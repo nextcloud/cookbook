@@ -84,6 +84,22 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
                             }}
                         </label>
                     </li>
+                    <li>
+                        <label for="measurement-mode">
+                            {{ t('cookbook', 'Scaled ingredient amounts') }}
+                        </label>
+                        <select id="measurement-mode" v-model="measurementMode">
+                            <option value="metric">
+                                {{ t('cookbook', 'Decimals (0.67 cup)') }}
+                            </option>
+                            <option value="kitchen">
+                                {{
+                                    /* prettier-ignore */
+                                    t('cookbook', 'Kitchen fractions (2/3 cup)')
+                                }}
+                            </option>
+                        </select>
+                    </li>
                 </ul>
             </fieldset>
         </NcAppSettingsSection>
@@ -260,6 +276,7 @@ const updateInterval = ref(0);
  * @type {import('vue').Ref<Array>}
  */
 const visibleInfoBlocks = ref([...INFO_BLOCK_KEYS]);
+const measurementMode = ref<SettingsConfig['measurement_mode']>('metric');
 /**
  * @type {import('vue').Ref<boolean>}
  */
@@ -345,6 +362,27 @@ watch(
                 t('cookbook', 'Could not save visible info blocks'),
             );
             visibleInfoBlocks.value = oldVal;
+        }
+    },
+);
+
+watch(
+    () => measurementMode.value,
+    async (newVal, oldVal) => {
+        // Avoid infinite loop on page load and when resetting value after failed submit
+        if (!writeChanges.value) {
+            return;
+        }
+        try {
+            await api.config.measurementMode.update(newVal);
+            await legacyStore.refreshConfig();
+        } catch {
+            await showSimpleAlertModal(
+                t('cookbook', 'Error'),
+                /* prettier-ignore */
+                t('cookbook', 'Could not save how scaled amounts are shown'),
+            );
+            measurementMode.value = oldVal;
         }
     },
 );
@@ -438,6 +476,7 @@ const handleShowSettings = () => {
     visibleInfoBlocks.value = visibleInfoBlocksDecode(config.visibleInfoBlocks);
     showFiltersInRecipeList.value =
         legacyStore.localSettings.showFiltersInRecipeList;
+    measurementMode.value = config.measurement_mode;
     updateInterval.value = config.update_interval;
     recipeFolder.value = config.folder;
 
