@@ -10,8 +10,12 @@
     "Rename" : "नाम बदलें",
     "Add" : "जोड़ें",
     "Name" : "नाम",
+    "Clear" : "साफ़ करें",
     "Apply" : "लागू करें",
+    "You have unsaved changes! Do you still want to leave?" : "आपके कुछ बदलाव सहेजे नहीं गए हैं! क्या आप फिर भी छोड़ना चाहते हैं?",
     "Description" : "विवरण",
+    "URL" : "URL",
+    "Image" : "छवि",
     "Dismiss" : "Dismiss",
     "Cancel" : "Cancel",
     "OK" : "OK"

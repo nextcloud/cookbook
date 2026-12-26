@@ -12,9 +12,12 @@ OC.L10N.register(
     "Rename" : "Namakan",
     "Add" : "Tambah",
     "Name" : "Nama",
+    "Clear" : "Kosongkan",
     "Apply" : "Guna",
+    "You have unsaved changes! Do you still want to leave?" : "Anda mempunyai perubahan yang belum disimpan! Adakah anda masih mahu keluar?",
     "Description" : "Keterangan",
     "URL" : "URL",
+    "Image" : "Imej",
     "Dismiss" : "Dismiss",
     "Cancel" : "Cancel",
     "OK" : "OK"

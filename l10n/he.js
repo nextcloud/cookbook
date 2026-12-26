@@ -47,6 +47,7 @@ OC.L10N.register(
     "Total time" : "זמן כולל",
     "Tools" : "כלים",
     "The page was not found" : "העמוד לא נמצא",
+    "You have unsaved changes! Do you still want to leave?" : "יש שינויים שלא נשמרו! לצאת בכל זאת?",
     "Calories" : "קלוריות",
     "Loading recipe failed" : "טעינת המתכון נכשלה",
     "Description" : "תיאור",

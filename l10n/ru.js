@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "Загрузка рецептов категории…",
     "Failed to fetch categories" : "Не удалось получить категории",
     "Cookbook main menu" : "Главное меню «Кулинарной книги»",
+    "Create new recipe" : "Создать рецепт",
     "Download recipe from URL" : "Импорт рецепта по ссылке",
     "Categories" : "Категории",
     "Rename" : "Переименовать",

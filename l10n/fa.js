@@ -112,6 +112,7 @@ OC.L10N.register(
     "Loading category recipes …" : "در حال بارگذاری دستورهای پخت دسته‌بندی...",
     "Failed to fetch categories" : "دریافت دسته‌بندی‌ها انجام نشد",
     "Cookbook main menu" : "منوی اصلی کتاب آشپزی",
+    "Create new recipe" : "ایجاد دستور پخت جدید",
     "Download recipe from URL" : "دریافت دستور پخت از URL",
     "Categories" : "دسته‌بندی‌ها",
     "Rename" : "تغییر نام",
