@@ -70,6 +70,14 @@ Config:
       description: True, if the user wished to print the recipe images with the rest of the recipes
     visibleInfoBlocks:
       $ref: "#/VisibleInfoBlocks"
+    measurement_mode:
+      type: string
+      enum: [metric, kitchen]
+      example: kitchen
+      description: >-
+        How scaled ingredient amounts are written: `metric` uses decimals, `kitchen` uses the fractions found on US measuring cups and spoons.
+        If the user has not chosen a mode, it is `kitchen` for the locale `en_US` and `metric` otherwise.
+        Unknown values are ignored when storing the configuration.
 
 Error:
   type: object

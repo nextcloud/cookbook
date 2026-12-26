@@ -583,6 +583,7 @@ const scaledIngredients = computed(() =>
         parsedIngredients.value,
         recipeYield.value,
         legacyStore.recipe.recipeYield,
+        legacyStore.config?.measurement_mode,
     ),
 );
 

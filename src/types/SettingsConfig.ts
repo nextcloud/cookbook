@@ -7,6 +7,7 @@
 export interface SettingsConfig {
 	print_image: boolean;
 	visibleInfoBlocks: Record<string, boolean>;
+	measurement_mode: 'metric' | 'kitchen';
 	update_interval: number;
 	folder: string;
 }
