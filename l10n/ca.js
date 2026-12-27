@@ -193,7 +193,7 @@ OC.L10N.register(
     "Protein content" : "Contingut proteic",
     "Saturated-fat content" : "Contingut en greixos saturats",
     "Serving size" : "Mida de la ració",
-    "Enter serving size (volume or mass)" : "Introduïu la mida de la servei (volum o massa)",
+    "Enter serving size (volume or mass)" : "Introduïu la mida de la ració (volum o massa)",
     "Sodium content" : "Contingut en sodi",
     "Sugar content" : "Contingut en sucre",
     "Trans-fat content" : "Contingut trans-greix",
