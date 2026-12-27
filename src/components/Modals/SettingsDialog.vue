@@ -88,7 +88,11 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
                         <label for="measurement-mode">
                             {{ t('cookbook', 'Scaled ingredient amounts') }}
                         </label>
-                        <select id="measurement-mode" v-model="measurementMode">
+                        <select
+                            id="measurement-mode"
+                            v-model="measurementMode"
+                            :disabled="isSavingMeasurementMode"
+                        >
                             <option value="metric">
                                 {{ t('cookbook', 'Decimals (0.67 cup)') }}
                             </option>
@@ -277,6 +281,7 @@ const updateInterval = ref(0);
  */
 const visibleInfoBlocks = ref([...INFO_BLOCK_KEYS]);
 const measurementMode = ref<SettingsConfig['measurement_mode']>('metric');
+const isSavingMeasurementMode = ref(false);
 /**
  * @type {import('vue').Ref<boolean>}
  */
@@ -373,6 +378,7 @@ watch(
         if (!writeChanges.value) {
             return;
         }
+        isSavingMeasurementMode.value = true;
         try {
             await api.config.measurementMode.update(newVal);
             await legacyStore.refreshConfig();
@@ -382,7 +388,12 @@ watch(
                 /* prettier-ignore */
                 t('cookbook', 'Could not save how scaled amounts are shown'),
             );
+            writeChanges.value = false;
             measurementMode.value = oldVal;
+            await nextTick();
+            writeChanges.value = true;
+        } finally {
+            isSavingMeasurementMode.value = false;
         }
     },
 );
