@@ -19,7 +19,7 @@ const legacyStore = {
         folder: '/Recipes',
     },
     localSettings: { showFiltersInRecipeList: true },
-    refreshConfig: vi.fn(),
+    setConfig: vi.fn(),
     setShowFiltersInRecipeList: vi.fn(),
 };
 
@@ -65,7 +65,16 @@ describe('SettingsDialog measurement mode', () => {
         await flushPromises();
 
         expect(update.mock.calls).toEqual([['kitchen']]);
-        expect(legacyStore.refreshConfig).toHaveBeenCalledTimes(1);
+        expect(legacyStore.setConfig.mock.calls).toEqual([
+            [
+                {
+                    config: {
+                        ...legacyStore.config,
+                        measurement_mode: 'kitchen',
+                    },
+                },
+            ],
+        ]);
         expect(showSimpleAlertModal).not.toHaveBeenCalled();
     });
 
@@ -77,6 +86,7 @@ describe('SettingsDialog measurement mode', () => {
         await flushPromises();
 
         expect(select.element.value).toBe('metric');
+        expect(legacyStore.setConfig).not.toHaveBeenCalled();
         expect(update.mock.calls).toEqual([['kitchen']]);
         expect(showSimpleAlertModal).toHaveBeenCalledTimes(1);
 

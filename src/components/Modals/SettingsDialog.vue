@@ -381,7 +381,12 @@ watch(
         isSavingMeasurementMode.value = true;
         try {
             await api.config.measurementMode.update(newVal);
-            await legacyStore.refreshConfig();
+            legacyStore.setConfig({
+                config: {
+                    ...(legacyStore.config as SettingsConfig | null),
+                    measurement_mode: newVal,
+                },
+            });
         } catch {
             await showSimpleAlertModal(
                 t('cookbook', 'Error'),
