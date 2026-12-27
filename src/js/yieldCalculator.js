@@ -11,7 +11,7 @@ const fractionRegExp =
 
 // Metric amounts are always written with decimals, even in kitchen mode.
 const metricUnitRegExp =
-    /^\s*(?:mg|g|gr|kg|ml|cl|dl|l|grams?|kilograms?|millilit(?:er|re)s?|lit(?:er|re)s?)\b/iu;
+    /^\s*(?:mg|g|gr|kg|ml|cl|dl|l|(?:milli|kilo)?grams?|(?:milli|centi|deci)?lit(?:er|re)s?)\b/iu;
 
 const kitchenDenominators = [2, 3, 4, 8];
 
@@ -160,6 +160,10 @@ function recalculateIngredients(
             let newAmount = (decimalAmount / originalYield) * currentYield;
 
             if (isKitchenMode) {
+                // Something like "1/0 cup" cannot be scaled.
+                if (!Number.isFinite(newAmount)) {
+                    return ingredient;
+                }
                 const isMetric = metricUnitRegExp.test(
                     ingredient.slice(fractionMatch.length),
                 );
