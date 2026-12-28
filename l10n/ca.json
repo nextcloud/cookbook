@@ -58,7 +58,7 @@
     "No parser found for the given import." : "No s'ha trobat cap analitzador per a la importació indicada.",
     "Recipe array was null" : "La llista de la recepta era nul·la",
     "Field \"name\" is required" : "El camp \"name\" és obligatori",
-    "No recipe name was given. A unique name is required to store the recipe." : "No s'ha donat cap nom de recepta. Cal un nom únic per poder guardar la recepta.",
+    "No recipe name was given. A unique name is required to store the recipe." : "No heu indicat cap nom de recepta. Cal un nom únic per a desar la recepta.",
     "Unexpected node received for recipe folder." : "S'ha rebut un node inesperat per a la carpeta de receptes.",
     "Another recipe with that name already exists" : "Ja existeix una altra recepta amb aquest nom",
     "Cannot download image using curl" : "No es pot baixar la imatge amb curl",
@@ -67,7 +67,7 @@
     "Image size \"%s\" is not recognized." : "No es reconeix la mida d'imatge «%s».",
     "The full-sized image is not a thumbnail." : "La imatge a mida completa no és una miniatura.",
     "The thumbnail type %d is not known." : "No es coneix el tipus de miniatura %d.",
-    "The image could not be read to create a thumbnail." : "No s'ha pogut llegir la imatge per crear-ne una miniatura.",
+    "The image could not be read to create a thumbnail." : "No s'ha pogut llegir la imatge per a crear-ne una miniatura.",
     "Cookbook" : "Llibre de receptes",
     "An integrated cookbook using schema.org JSON files as recipes" : "Un llibre de receptes integrat que utilitza fitxers JSON de schema.org com a receptes",
     "A library for all your recipes. It uses JSON files following the schema.org recipe format. To add a recipe to the collection, you can paste in the URL of the recipe, and the provided web page will be parsed and downloaded to whichever folder you specify in the app settings." : "Una biblioteca per a totes les vostres receptes. Utilitza fitxers JSON que segueixen el format de receptes de schema.org. Per afegir una recepta a la col·lecció, podeu enganxar l'URL de la recepta i es processarà i baixarà la pàgina web proporcionada a la carpeta que especifiqueu als paràmetres de l'aplicació.",
@@ -131,7 +131,7 @@
     "No recipes" : "Cap recepta",
     "Create new recipe!" : "Crea una nova recepta!",
     "Name" : "Nom",
-    "Show settings for filtering recipe list" : "Mostra els paràmetres per filtrar la llista de receptes",
+    "Show settings for filtering recipe list" : "Mostra els paràmetres per a filtrar la llista de receptes",
     "Order" : "Ordre",
     "Show filter settings" : "Mostrar configuració dels filtres",
     "Filter name" : "Nom del filtre",
@@ -199,7 +199,7 @@
     "Failed to fetch keywords" : "No s'han pogut obtenir les paraules clau",
     "Unknown answer {status} returned from server. See logs in your browser (press F12)." : "El servidor ha retornat una resposta desconeguda {status}. Consulteu els registres del navegador (premeu F12).",
     "No answer for request was received." : "No s'ha rebut cap resposta per a la sol·licitud.",
-    "Could not start request to save recipe." : "No s'ha pogut iniciar la sol·licitud per desar la recepta.",
+    "Could not start request to save recipe." : "No s'ha pogut iniciar la sol·licitud per a desar la recepta.",
     "Clone of {name}" : "Clon de {name}",
     "Loading recipe failed" : "Ha fallat la càrrega de la recepta",
     "Discard changes?" : "Voleu descartar els canvis?",
@@ -250,6 +250,6 @@
     "Failed to load search results" : "No s'han pogut carregar els resultats de la cerca",
     "Dismiss" : "Descarta",
     "Cancel" : "Cancel",
-    "OK" : "OK"
+    "OK" : "D'acord"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
