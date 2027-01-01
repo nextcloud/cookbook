@@ -228,7 +228,7 @@ OC.L10N.register(
     "{item} copied to clipboard" : "{item} wurde in die Zwischenablage kopiert",
     "Copying {item} to clipboard failed" : "{item} konnte nicht in die Zwischenablage kopiert werden",
     "ingredients" : "Zutaten",
-    "Loading…" : "Lade…",
+    "Loading…" : "Lade …",
     "Search recipes with this keyword" : "Rezepte mit diesem Schlüsselwort suchen",
     "Date created" : "Erstellungsdatum",
     "Last modified" : "Zuletzt geändert",
