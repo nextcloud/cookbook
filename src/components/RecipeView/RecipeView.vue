@@ -166,7 +166,34 @@ SPDX-License-Identifier: AGPL-3.0-only OR AGPL-3.0-or-later
                                     <ContentCopyIcon :size="20" />
                                 </template>
                             </NcButton>
+                            <NcButton
+                                v-if="
+                                    shoppingListProviders.length &&
+                                    ingredientsToSend.length
+                                "
+                                class="send-to-shopping-list print-hidden"
+                                variant="tertiary"
+                                :aria-label="
+                                    t('cookbook', 'Send to shopping list')
+                                "
+                                :title="t('cookbook', 'Send to shopping list')"
+                                @click="isShoppingListDialogOpen = true"
+                            >
+                                <template #icon>
+                                    <CartArrowDownIcon :size="20" />
+                                </template>
+                            </NcButton>
                         </h3>
+                        <ShoppingListDialog
+                            v-if="shoppingListProviders.length"
+                            v-model:open="isShoppingListDialogOpen"
+                            :providers="shoppingListProviders"
+                            :ingredients="ingredientsToSend"
+                            :recipe="{
+                                id: legacyStore.recipe.id,
+                                name: legacyStore.recipe.name,
+                            }"
+                        />
                         <ul v-if="scaledIngredients.length">
                             <RecipeIngredient
                                 v-for="(ingredient, idx) in scaledIngredients"
@@ -375,6 +402,11 @@ import normalizeMarkdown from 'cookbook/js/title-rename';
 import { showSimpleAlertModal } from 'cookbook/js/modals';
 import yieldCalculator from 'cookbook/js/yieldCalculator';
 import ContentCopyIcon from 'icons/ContentCopy.vue';
+import CartArrowDownIcon from 'icons/CartArrowDown.vue';
+import {
+    getProviders as getShoppingListProviders,
+    sendableIngredients,
+} from 'cookbook/js/shopping-list';
 import NcButton from '@nextcloud/vue/components/NcButton';
 import { showError, showSuccess } from '@nextcloud/dialogs';
 import { useLegacyStore } from '../../store';
@@ -390,6 +422,7 @@ import RecipeKeyword from '../RecipeKeyword.vue';
 import RecipeNutritionInfoItem from './RecipeNutritionInfoItem.vue';
 import RecipeTimer from './RecipeTimer.vue';
 import RecipeTool from './RecipeTool.vue';
+import ShoppingListDialog from '../Modals/ShoppingListDialog.vue';
 
 const t = window.t;
 const route = useRoute();
@@ -583,6 +616,29 @@ const scaledIngredients = computed(() =>
         parsedIngredients.value,
         recipeYield.value,
         legacyStore.recipe.recipeYield,
+    ),
+);
+
+/**
+ * Shopping-list apps advertising a contract version Cookbook speaks. Read once:
+ * capabilities come from the page's initial state and do not change.
+ */
+const shoppingListProviders = getShoppingListProviders();
+const isShoppingListDialogOpen = ref(false);
+
+/**
+ * The raw ingredient lines (not the HTML-escaped display copy), scaled to the
+ * yield currently chosen, without subgroup headers.
+ */
+const ingredientsToSend = computed<string[]>(() =>
+    sendableIngredients(
+        yieldCalculator.recalculateIngredients(
+            Object.values(legacyStore.recipe?.recipeIngredient ?? {}).map((i) =>
+                String(i),
+            ),
+            recipeYield.value,
+            legacyStore.recipe?.recipeYield,
+        ),
     ),
 );
 
