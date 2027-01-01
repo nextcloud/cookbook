@@ -577,6 +577,20 @@ class RecipeService {
 	}
 
 	/**
+	 * Set the mode in which scaled ingredient amounts are written
+	 */
+	public function setMeasurementMode(string $measurementMode): void {
+		$this->userConfigHelper->setMeasurementMode($measurementMode);
+	}
+
+	/**
+	 * Get the mode in which scaled ingredient amounts are written
+	 */
+	public function getMeasurementMode(): string {
+		return $this->userConfigHelper->getMeasurementMode();
+	}
+
+	/**
 	 * Get recipe file contents as an array
 	 */
 	public function parseRecipeFile(File $file): ?array {

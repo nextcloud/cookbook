@@ -7,6 +7,7 @@
 namespace OCA\Cookbook\Controller\Implementation;
 
 use OCA\Cookbook\Helper\RestParameterParser;
+use OCA\Cookbook\Helper\UserConfigHelper;
 use OCA\Cookbook\Helper\UserFolderHelper;
 use OCA\Cookbook\Service\DbCacheService;
 use OCA\Cookbook\Service\RecipeService;
@@ -50,6 +51,7 @@ class ConfigImplementation {
 			'update_interval' => $this->dbCacheService->getSearchIndexUpdateInterval(),
 			'print_image' => $this->service->getPrintImage(),
 			self::KEY_VISIBLE_INFO_BLOCKS => $this->service->getVisibleInfoBlocks(),
+			'measurement_mode' => $this->service->getMeasurementMode(),
 		], Http::STATUS_OK);
 	}
 
@@ -81,6 +83,10 @@ class ConfigImplementation {
 
 		if (isset($data[self::KEY_VISIBLE_INFO_BLOCKS])) {
 			$this->service->setVisibleInfoBlocks($data[self::KEY_VISIBLE_INFO_BLOCKS]);
+		}
+
+		if (in_array($data['measurement_mode'] ?? null, UserConfigHelper::MEASUREMENT_MODES, true)) {
+			$this->service->setMeasurementMode($data['measurement_mode']);
 		}
 
 		$this->dbCacheService->triggerCheck();
