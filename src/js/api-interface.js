@@ -18,11 +18,66 @@ export function setApp(app) {
     apiInterfaceConfig.app = app;
 }
 
+function redactSensitiveData(value) {
+    if (typeof value === 'string') {
+        if (value.startsWith('{') || value.startsWith('[')) {
+            try {
+                return JSON.stringify(redactSensitiveData(JSON.parse(value)));
+            } catch {
+                return value;
+            }
+        }
+        return value;
+    }
+    if (!value || typeof value !== 'object') {
+        return value;
+    }
+    if (Array.isArray(value)) {
+        return value.map(redactSensitiveData);
+    }
+    const copy = {};
+    for (const [key, val] of Object.entries(value)) {
+        if (
+            /^(password|pass|token|refreshToken|accessToken|authorization)$/i.test(
+                key,
+            )
+        ) {
+            copy[key] = '[REDACTED]';
+        } else {
+            copy[key] = redactSensitiveData(val);
+        }
+    }
+    return copy;
+}
+
+function sanitizeAxiosLogObject(obj) {
+    if (!obj || typeof obj !== 'object') {
+        return obj;
+    }
+    const sanitized = { ...obj };
+    if (sanitized.data !== undefined) {
+        sanitized.data = redactSensitiveData(sanitized.data);
+    }
+    if (sanitized.headers !== undefined) {
+        sanitized.headers = redactSensitiveData(sanitized.headers);
+    }
+    if (sanitized.config !== undefined) {
+        sanitized.config = sanitizeAxiosLogObject(sanitized.config);
+    }
+    if (sanitized.response !== undefined) {
+        sanitized.response = sanitizeAxiosLogObject(sanitized.response);
+    }
+    if (sanitized.request !== undefined) {
+        sanitized.request = '[XMLHttpRequest]';
+    }
+    return sanitized;
+}
+
 // Add a debug log for every request
 instance.interceptors.request.use((config) => {
     apiInterfaceConfig.app.$log.debug(
         `[axios] Making "${config.method}" request to "${config.url}"`,
-        config,
+        sanitizeAxiosLogObject(config),
     );
     const contentType = config.headers['Content-Type'];
     if (
@@ -40,12 +95,15 @@ instance.interceptors.response.use(
     (response) => {
         apiInterfaceConfig.app.$log.debug(
             '[axios] Received response',
-            response,
+            sanitizeAxiosLogObject(response),
         );
         return response;
     },
     (error) => {
-        apiInterfaceConfig.app.$log.warn('[axios] Received error', error);
+        apiInterfaceConfig.app.$log.warn(
+            '[axios] Received error',
+            sanitizeAxiosLogObject(error),
+        );
         return Promise.reject(error);
     },
 );
@@ -110,6 +168,12 @@ function updatePrintImageSetting(enabled) {
     return instance.post(`${baseUrl}/config`, { print_image: enabled ? 1 : 0 });
 }
 
+function updateBringEnabledSetting(enabled) {
+    return instance.post(`${baseUrl}/config`, {
+        bring_enabled: enabled ? 1 : 0,
+    });
+}
+
 function updateUpdateInterval(newInterval) {
     return instance.post(`${baseUrl}/config`, { update_interval: newInterval });
 }
@@ -153,6 +217,9 @@ export default {
         },
         printImage: {
             update: updatePrintImageSetting,
+        },
+        bringEnabled: {
+            update: updateBringEnabledSetting,
         },
         updateInterval: {
             update: updateUpdateInterval,
